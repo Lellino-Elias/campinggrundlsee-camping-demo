@@ -1,132 +1,133 @@
 import type { CampsiteConfig } from "../types";
 
 /**
- * See-Camping am Grundlsee — honest, source-grounded config (caged build).
- * Quelle: raw/digest (eigene Website campinggrundlsee.at). Bildarmut: nur 3 starke,
- * provenienz-gebundene Fotos vorhanden → bewusst schlanke, ehrliche Belegung
- * (Hero + Camping-Spotlight; Pillars/Galerie/Saison ehrlich ausgeblendet).
+ * See-Camping Grundlsee — Stellplatz am See "KEINE RESERVIERUNG", Gößl am Grundlsee, Steiermark.
+ * Quelle: eigene Website campinggrundlsee.at (raw/digest, v. a. pages/01.md) + Google-Maps-Koordinaten.
+ * BILDLAGE: nur 3 belegbare, verschiedene Fotos dieses Platzes (heroOk-Luftaufnahme, Paar am Wohnmobil,
+ * Drohnen-Panorama des Grundlsees aus dem eigenen Homepage-Video). Bild-hungrige Grid-Sektionen
+ * (Pillars/Camping-Features/Galerie) füllen sich mit den verbleibenden 2 Bildern NICHT sauber
+ * → bewusst leer (Sektion blendet sich ehrlich aus), statt halbe/gecroppte Raster zu zeigen.
+ * Verwendet: Hero (Luftaufnahme) + Breather (Seepanorama). Das Paar-am-Wohnmobil-Foto bleibt ungenutzt,
+ * weil kein Einzelbild-Slot es im Hochformat sauber trägt (siehe REPORT).
+ * PREISE: real à-la-carte pro Person/Einheit aus pages/01.md → pricesArePlaceholder: false.
  */
 const IMG = "/campsites/campinggrundlsee";
 
 const campinggrundlsee: CampsiteConfig = {
-  name: "See-Camping am Grundlsee",
-  shortName: "See-Camping",
+  name: "See-Camping Grundlsee",
+  shortName: "Grundlsee",
   slug: "campinggrundlsee",
   ort: "Gößl am Grundlsee",
-  region: "Salzkammergut",
-  brandKind: "Stellplatz",
+  region: "Steiermark",
+  brandKind: "Stellplatz am See",
   see: "Grundlsee",
-  regionLong: "Ausseerland · Salzkammergut · Steiermark · Österreich",
+  regionLong: "Ausseerland · Salzkammergut · Steiermark",
 
-  // ⛔ KEIN theme-Feld (Original-Palette). heroVariant immer "center".
+  // KEIN theme-Feld (Original-Palette), heroVariant immer "center".
   heroVariant: "center",
 
-  claim: "Direkt am Grundlsee — ganz ohne Reservierung",
+  claim: "Einfach ankommen, direkt am Grundlsee",
   claimEmphasis: "am Grundlsee",
-  emailDetail: "euer kleiner Stellplatz mit nur zehn Plätzen direkt am Grundlsee",
+  emailDetail: "eure Lage mit nur zehn Stellplätzen direkt am Grundlsee",
   intro:
-    "Umgeben von der glitzernden Wasserlandschaft des Grundlsees liegt unser kleiner Stellplatz mit nur zehn Plätzen — kontaktlos, unkompliziert und mit dem Toten Gebirge als Kulisse.",
+    "Ein kleiner Stellplatz mit nur zehn Plätzen, direkt am Ufer des Grundlsees: kontaktlos, ohne Reservierung und mit Blick über den See bis zum Toten Gebirge — du kommst an, suchst dir deinen Platz und bist da.",
 
   statement: {
-    text: "Mit nur zehn Stellplätzen bleibt es hier ruhig, privat und nie überlaufen.",
-    emphasis: "nur zehn Stellplätzen",
+    text: "Mit nur zehn Plätzen beginnt der Grundlsee fast direkt hinter deinem Vorzelt.",
+    emphasis: "fast direkt",
   },
 
-  // Keine Pillars: nur 3 starke Fotos vorhanden, alle anderswo platziert → Sektion blendet sich ehrlich aus.
+  // Keine zwei weiteren belegbaren Pillar-Motive (Luftaufnahme = Hero, Seepanorama = Breather)
+  // → leer, damit das 3-spaltige Raster nicht halb leer steht. Sektion blendet sich aus.
   pillars: [],
 
   usps: [
-    "Direkt am Grundlsee",
+    "Direkter Seezugang",
+    "Stromanschluss am Platz",
+    "Hunde gratis erlaubt",
     "Nur zehn Stellplätze",
-    "Hunde kostenlos",
-    "Strom am Platz",
-    "Keine Reservierung",
+    "Ohne Reservierung",
   ],
 
   trust: {
-    heading: "Klein, ruhig und direkt am Ufer",
-    headingEmphasis: "direkt am Ufer",
+    heading: "Klein, ruhig und direkt am Wasser",
+    headingEmphasis: "direkt am Wasser",
     intro:
-      "Nur zehn Plätze, von einer Laubhecke gegen die Straße geschützt, mit Blick über den Grundlsee und das Tote Gebirge. Kein Trubel, keine Reservierung — wer Ruhe und kurze Wege zum Wasser sucht, ist hier richtig.",
+      "Nur zehn nummerierte Stellplätze, kein Trubel, keine Rezeption: Du rufst an, ob frei ist, suchst dir vor Ort deinen Platz und genießt den freien Blick über den Grundlsee bis zu den Gipfeln des Toten Gebirges.",
   },
 
   awards: [],
 
-  // Keine Saison-Angabe in der Quelle → Feld weglassen (nichts erfinden).
+  // Quelle nennt keine konkreten Saison-Daten → saison bewusst weggelassen (nichts erfinden).
 
   hero: {
     aerial: {
-      src: `${IMG}/hero-luftbild.webp`,
-      alt: "Luftaufnahme des See-Camping am Grundlsee mit Stellplatz, Uferpromenade und See",
+      src: `${IMG}/hero-grundlsee-luftaufnahme.webp`,
+      alt: "Luftaufnahme: See-Camping Grundlsee am Ufer des Grundlsees mit Kreisverkehr und Uferpromenade",
     },
   },
 
-  camping: {
-    heading: "Zehn Plätze, ein See, kein Papierkram",
-    intro:
-      "Unser Stellplatz funktioniert kontaktlos und ohne Rezeption: Du wählst vor Ort einen der zehn nummerierten Plätze und rufst kurz an. Hunde kostenlos, Strom am Platz, das Seeufer nur Schritte entfernt.",
-    features: [
-      {
-        title: "Komm an, wähl deinen Platz",
-        text: "Zehn nummerierte Plätze, keine Rezeption: Du suchst dir vor Ort einen freien aus und meldest dich kurz telefonisch an — den Rest klärt ihr am Telefon.",
-        image: {
-          src: `${IMG}/camping-stellplatz.webp`,
-          alt: "Camper am Wohnmobil auf dem Stellplatz am Grundlsee",
-        },
-      },
-      {
-        title: "Morgenstimmung am See",
-        text: "Wenn der Nebel über dem Grundlsee aufzieht und die Gipfel des Toten Gebirges erscheinen — der beste Grund, früh aus dem Schlafsack zu kommen.",
-        image: {
-          src: `${IMG}/grundlsee-morgennebel.webp`,
-          alt: "Morgennebel über dem Grundlsee mit den Bergen des Toten Gebirges",
-        },
-      },
-    ],
+  // Full-Bleed-Atempause: Drohnen-Panorama des Grundlsees (eigenes Homepage-Video von Inhaber
+  // Syen Andreas, zeigt den See, an dem der Platz liegt). Querformat → trägt das Band sauber.
+  breather: {
+    image: {
+      src: `${IMG}/breather-grundlsee-morgennebel.webp`,
+      alt: "Morgennebel über dem Grundlsee mit den umliegenden Bergen des Salzkammerguts",
+    },
+    line: "Stille Morgen über dem Grundlsee.",
   },
 
+  // Keine weiteren belegbaren Feature-Fotos → features leer (CampingFeatures blendet sich aus).
+  camping: {
+    heading: "Camping am Grundlsee",
+    intro:
+      "Wiesen- und Schotterplätze direkt am Seeufer — kontaktlos, ruhig und mit kurzem Weg ins Wasser.",
+    features: [],
+  },
+
+  // Einzige Ausnahme vom Quellzwang: allgemein bekanntes Routing ins Ausseerland.
   anreise: {
     heading: "Anfahrt nach Gößl",
     modes: [
       {
         title: "Mit dem Auto",
-        text: "Über die A9 bis Liezen, weiter über Bad Aussee nach Grundlsee und am Ufer entlang bis Gößl — der Stellplatz liegt direkt an der Seepromenade.",
+        text: "Über die B145 Salzkammergut-Straße bis Bad Aussee, dann am Grundlsee entlang bis ans Ostufer nach Gößl — der Stellplatz liegt direkt an der Seepromenade.",
       },
       {
         title: "Mit der Bahn",
-        text: "Bahnhof Bad Aussee an der Salzkammergutbahn, von dort rund 15 Minuten weiter mit Bus oder Taxi nach Gößl.",
+        text: "Der Bahnhof Bad Aussee liegt rund 10 km entfernt; von dort bringt dich ein regionaler Bus oder ein Taxi in wenigen Minuten nach Grundlsee.",
       },
       {
-        title: "Am Wasser",
-        text: "Die Anlegestelle der Grundlsee-Schifffahrt liegt nur 50 Meter entfernt, Boots- und SUP-Verleih in unmittelbarer Nähe.",
+        title: "Mit dem Flugzeug",
+        text: "Die Flughäfen Salzburg und Graz sind je rund 100 km entfernt — von dort weiter mit dem Mietwagen ins Ausseerland.",
       },
     ],
   },
 
-  // Galerie: keine vier ungenutzten Fotos vorhanden → leer, Sektion blendet sich ehrlich aus.
+  // Galerie braucht 4 belegbare Fotos — nur Hero + Breather vorhanden → images leer (Sektion blendet sich aus).
   galerie: {
     heading: "Eindrücke vom Grundlsee",
     headingEmphasis: "Grundlsee",
-    intro: "Ein paar Aufnahmen vom Platz und vom See.",
-    tag: "Gößl am Grundlsee",
+    intro: "Ein paar Eindrücke vom Platz und vom See.",
+    tag: "Direkt am Grundlsee",
     images: [],
   },
 
   booking: {
-    heading: "Ruf an und sichere dir deinen Platz",
-    headingEmphasis: "deinen Platz",
+    heading: "Sichere dir deinen Platz am Grundlsee",
+    headingEmphasis: "am Grundlsee",
     intro:
-      "Reserviert wird hier nicht — du wählst deinen Platz vor Ort und meldest dich kurz telefonisch. Die aktuelle Auslastung erfährst du jederzeit per Anruf.",
+      "Es gibt keine Reservierung: Ruf einfach an, ob frei ist, such dir vor Ort deinen Platz und melde dich kurz telefonisch zur Anmeldung.",
     pricesArePlaceholder: false,
     priceNote:
-      "Preise pro Person & Nacht — Erwachsene € 11 (inkl. € 3 Kur- und Tourismusabgabe), Kinder von 3 bis 14 Jahren € 4. Dazu je Nacht: Fahrzeug € 5, Zelt (bis 3 Pers.) € 5, Strom € 4. Keine Reservierung — Platz vor Ort wählen.",
+      "Tarif à la carte pro Nacht: Erwachsene € 11 (inkl. € 3 Kur- und Tourismusabgabe), Kind 3–14 J. € 4, Fahrzeug € 5, Zelt € 5, Strom € 4. Beispiel: 2 Erwachsene + Wohnmobil = € 27.",
     highlight: {
-      title: "Keine Reservierung",
-      text: "Die Plätze wechseln täglich am Vormittag — der beste Moment, um einen freien zu ergattern.",
+      title: "Direkt am Grundlsee",
+      text: "Vom Stellplatz sind es nur wenige Schritte ans Seeufer.",
     },
     categories: [
-      { id: "erwachsene", label: "Erwachsene", perNight: 11, perExtraGuest: 11 },
-      { id: "kinder", label: "Kinder (3–14 J.)", perNight: 4, perExtraGuest: 4 },
+      { id: "erwachsene", label: "Erwachsene", perNight: 11 },
+      { id: "kind", label: "Kind (3–14 J.)", perNight: 4 },
       { id: "fahrzeug", label: "Fahrzeug", perNight: 5 },
     ],
   },
@@ -134,16 +135,17 @@ const campinggrundlsee: CampsiteConfig = {
   kontakt: {
     tel: "+43 664 133 0634",
     telHref: "tel:+436641330634",
-    adresse: "Gößl · 8993 Grundlsee · Steiermark",
+    mail: "office@sawerbung.at",
+    adresse: "Gößl · 8993 Grundlsee · Österreich",
     coords: { lat: 47.6385027, lng: 13.9022535 },
   },
 
   languages: ["DE", "EN", "CS"],
 
   nav: [
-    { label: "Stellplatz", href: "#camping" },
-    { label: "Anreise", href: "#anreise" },
-    { label: "Preise", href: "#booking" },
+    { label: "Der Platz", href: "#top" },
+    { label: "Anfahrt", href: "#anreise" },
+    { label: "Preise & Anfrage", href: "#booking" },
   ],
 };
 
